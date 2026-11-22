@@ -6,7 +6,7 @@ One section per skill: how to invoke it, what to give it, what you get back, and
 
 ## How invocation works
 
-1. **Install first.** Point your agent host's skills directory at this repo's 36 skill folders (for Claude Code: symlink or copy each folder under `~/.claude/skills/`). Keep `_shared/` beside the installed skill folders: their `../_shared/` references require that layout. A `SKILL.md` file sitting in this repo alone is not "installed" — the host has to be pointed at it before it can trigger.
+1. **Install first.** Point your agent host's skills directory at this repo's 37 skill folders (for Claude Code: symlink or copy each folder under `~/.claude/skills/`). Keep `_shared/` beside the installed skill folders: their `../_shared/` references require that layout. A `SKILL.md` file sitting in this repo alone is not "installed" — the host has to be pointed at it before it can trigger.
 2. **Two ways to invoke:**
    - **Don't know which skill you need?** Call `genie` (or say "지니야") with your request in plain language. `genie` reads `_shared/ROUTING.md` and tells you which specialist skill to invoke — it does not do the work itself.
    - **Know the skill name?** Trigger it directly by using one of its trigger phrases (see each section below) or by naming it explicitly ("biz-council로 이 아이디어 검증해줘").
@@ -254,6 +254,14 @@ One section per skill: how to invoke it, what to give it, what you get back, and
 **Trigger:** "explain like I am", "ELI5", "explain this to my manager/kid/mom", "break this down for", "dumb it down", "simplify this for", "/eli5".
 **Give it:** What to explain (a concept, code, an error, a document) and who it's for — a named audience if you have one; it asks if you don't.
 **Get back:** An explanation calibrated to that specific audience's vocabulary, analogy, tone, and depth (via `DreambigOu/ELI5`, MIT) — not a generic shortened version. For a young child, a complete beginner, or an explicit "picture" request, it instead builds a picture-first Artifact assuming zero background knowledge (per `anthropics/claude-plugins-community`'s `eli5`, Apache-2.0). Distinct from `writing` (no named audience) and `diagram-forge` (a standalone diagram file, not an audience-calibrated explanation).
+
+---
+
+## painting-style-guide
+
+**Trigger:** "수채화/유화/한국화/민화/추상화/입체파 느낌으로", "화풍 프롬프트", "painting style prompt", "how does cubism look".
+**Give it:** A painting genre (and a subject, if you want a prompt); for plain "abstract" it asks for a sub-direction and 2-3 colours.
+**Get back:** The genre's material, texture, colour and composition traits (from Tate and 한국민족문화대백과 pages read directly) and an image-prompt block with exclusions. Prompt wording is untested against an image generator; no living-artist imitation.
 
 ---
 

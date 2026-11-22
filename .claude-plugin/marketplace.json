@@ -4,7 +4,7 @@
   "owner": {
     "name": "ImDaeseong"
   },
-  "description": "Claude Skills workspace: a genie router plus 35 specialist skills for research, design, coding discipline, memory, and content work.",
+  "description": "Claude Skills workspace: a genie router plus 36 specialist skills for research, design, coding discipline, memory, and content work.",
   "plugins": [
     {
       "name": "genie",
@@ -203,6 +203,12 @@
       "source": "./explain-for-audience",
       "skills": ["./"],
       "description": "Explains a topic/code/error/document calibrated to a named audience (child, manager, engineer, any role) by adjusting vocabulary, analogy, tone, and depth; routes to a picture-based Artifact for a young child or explicit visual request."
+    },
+    {
+      "name": "painting-style-guide",
+      "source": "./painting-style-guide",
+      "skills": ["./"],
+      "description": "Turns a painting genre (watercolor, oil, Korean ink/colour painting and minhwa, abstract, cubism) into material, texture, colour and composition traits plus image-prompt wording with exclusions; no living-artist imitation."
     },
     {
       "name": "judgment-on-request",

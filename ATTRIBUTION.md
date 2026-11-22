@@ -301,6 +301,16 @@ New skill (2026-09-15) — prompted by a user-shared YouTube video (실용주의
 
 Both repos are small, single-purpose `SKILL.md` files with no scripts or external calls — read directly per LAW 1 point 5 before citing.
 
+## painting-style-guide
+
+New skill (2026-11-23) — built from institutional pages read directly, not from a third-party skill. Three candidate Claude skills for art styles were checked and **not** used: one is under Business Source License with no additional use grant, the other two have no LICENSE file (all rights reserved by default); they were consulted for structure only.
+
+| Source | Link | Review record | License | Role |
+|---|---|---|---|---|
+| Tate Art Terms | [tate.org.uk/art/art-terms](https://www.tate.org.uk/art/art-terms/c/cubism) | Read 2026-11-23: cubism, analytical-cubism, synthetic-cubism, watercolour, oil-paint, impasto, abstract-art (glaze page returned 404) | `[LICENSE-UNCONFIRMED]` — facts paraphrased, no text vendored | Genre definitions and dates |
+| 한국민족문화대백과사전 | [encykorea.aks.ac.kr](https://encykorea.aks.ac.kr/Article/E0020370) | Read 2026-11-23: 민화 E0020370, 수묵화 E0031370, 화구 E0064558 | `[LICENSE-UNCONFIRMED]` — facts paraphrased | Korean painting terms and 민화 traits |
+| University of Delaware art-conservation Kress entry | [artcons.artsci.udel.edu](https://artcons.artsci.udel.edu/kress/historical-materials-techniques/entry/7151/) | Read 2026-11-23 | `[LICENSE-UNCONFIRMED]` — facts paraphrased | Oil impasto, alla prima, glazing, fat-over-lean |
+
 ## judgment-on-request
 
 New skill (2026-09-19) — originated from a user question asking whether Chain-of-Thought could be applied as a new concept. WebSearch (2026-09-19) found no existing GitHub repo or Claude skill implementing this exact answer-first / disclose-on-request pattern, so this skill's Steps 1-3 are original content, not adapted from a runtime dependency. It packages two separately-documented ideas instead of claiming invention:

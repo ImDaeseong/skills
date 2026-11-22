@@ -105,6 +105,7 @@ $requiredTools = @{
     'pm-delivery-ops'      = @('Read', 'Write', 'AskUserQuestion')
     'job-posting-tracker'  = @('Read', 'Write', 'AskUserQuestion', 'WebSearch')
     'explain-for-audience' = @('Read', 'AskUserQuestion')
+    'painting-style-guide' = @('Read')
     'judgment-on-request'  = @('Read')
     'comfort-writer'       = @('Read')
 }
