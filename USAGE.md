@@ -261,7 +261,7 @@ One section per skill: how to invoke it, what to give it, what you get back, and
 
 **Trigger:** "수채화/유화/한국화/민화/추상화/입체파 느낌으로", "화풍 프롬프트", "painting style prompt", "how does cubism look".
 **Give it:** A painting genre (and a subject, if you want a prompt); for plain "abstract" it asks for a sub-direction and 2-3 colours.
-**Get back:** The genre's material, texture, colour and composition traits (from Tate and 한국민족문화대백과 pages read directly) and an image-prompt block with exclusions. Prompt wording is untested against an image generator; no living-artist imitation.
+**Get back:** The genre's verified traits plus a differentiating Visual DNA fingerprint: material, palette roles, shape language, composition grammar, surface character, signature motif, and anti-defaults. A supplied image gets an explicit reference role and preserve/change boundary; no-reference comparisons vary one fingerprint item at a time. Prompt wording is untested against an image generator; no living-artist imitation.
 
 ---
 

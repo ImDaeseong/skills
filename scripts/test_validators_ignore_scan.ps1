@@ -89,6 +89,7 @@ try {
         # 이 검사를 그대로 통과했다.
         @('writing/SKILL.md', 'name: writing', 'name: Writing', 'name/folder mismatch'),
         @('image-motion-graphics/SKILL.md', 'references/CORE-LAWS.md', 'references/missing-CORE-LAWS.md', 'missing CORE-LAWS reference'),
+        @('painting-style-guide/SKILL.md', 'Visual DNA fingerprint', 'Visual fingerprint', 'painting-style-guide missing distinctive-prompt guard'),
         @('founder-finance/SKILL.md', 'CHARLIE_DIR=~/Desktop/skills/charlie-cfo-skill', '', 'missing post-clone'),
         @('footage-editor/SKILL.md', 'VIDEOUSE_DIR=~/Desktop/skills/video-use', '', 'missing post-clone'),
         @('footage-editor/SKILL.md', 'never paste the key into chat', 'ask them to paste one', 'keep API keys out'),

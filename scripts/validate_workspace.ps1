@@ -214,6 +214,11 @@ foreach ($token in @('lyrics plus an MP3 or WAV', 'background motion-locked', 'w
     if (-not $imageMotionText.Contains($token)) { $errors.Add("image-motion-graphics missing stable-background guard: $token") }
 }
 
+$paintingStyleText = Get-Content -LiteralPath (Join-Path $Root 'painting-style-guide\SKILL.md') -Raw
+foreach ($token in @('Visual DNA fingerprint', 'palette roles', 'signature motif', 'anti-defaults', 'reference role', 'change only one fingerprint variable per comparison')) {
+    if (-not $paintingStyleText.Contains($token)) { $errors.Add("painting-style-guide missing distinctive-prompt guard: $token") }
+}
+
 foreach ($token in @('Agent-architecture evidence guard', 'creator-authored terms unverified', 'measured baseline', 'evaluation set', 'retrieval quality', 'latency and cost budgets', 'self-modifying agent', 'isolated tests and human review')) {
     if (-not $agentBuilderText.Contains($token)) { $errors.Add("agent-builder missing architecture-evidence guard: $token") }
 }

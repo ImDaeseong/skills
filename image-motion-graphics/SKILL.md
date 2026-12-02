@@ -44,6 +44,10 @@ Lock the visual genre before writing the image prompt. Record the inferred era, 
 
 Translate abstract labels into lived situations. For example, a narrator called a “villain” because society rejects dissent should first suggest a contemporary school, workplace, audition stage, street, or social gathering—not masks, dystopian grids, futuristic cities, or supernatural powers. Before image generation, state the genre lock in this compact form: `era / place / realism / camera language / excluded genre`.
 
+Define a compact Visual DNA fingerprint after the genre lock and before generation: `medium/material / palette roles / shape language / composition grammar / surface character / signature motif / anti-defaults`. Treat photography and cinematic lighting as optional choices, not universal quality markers. Remove unexplained defaults such as 35 mm film, shallow depth of field, teal-orange grading, centered hero framing, glossy skin, bokeh, and cinematic haze. Keep this fingerprint stable when generating the key visual and every reconstructed layer.
+
+When a reference image is available, name its role: identity, style, or layout. State what the generator may change and what it must preserve. When no style reference exists, draft three materially different Visual DNA candidates, select one before generation, and change only one fingerprint variable per comparison. A paid provider call remains a separate user-approved step.
+
 ## 4. Produce a layer manifest
 
 List every intended layer from back to front. For each layer record:
@@ -116,3 +120,4 @@ Before a major revision, check the skill against these requests:
 3. A layered PSD plus audio: build a low-frame-rate AEP with bottom-up entrances, restrained rotation, correct parenting, and an inspected render.
 4. Lyrics plus an MP3 or WAV and “뮤직비디오로 만들어줘”: measure the audio, create the key visual when absent, render the full song, and prove that background landmarks do not jitter while rain and foreground layers move.
 5. A contemporary K-pop/EDM song uses “villain” as a social label but contains no futuristic setting: choose a realistic present-day social scene and explicitly exclude science fiction or cyberpunk imagery.
+6. Two unrelated songs hide their titles and subject names: their prompts must still be distinguishable by medium, palette roles, composition, surface, and motif rather than both collapsing to cinematic 35 mm imagery.

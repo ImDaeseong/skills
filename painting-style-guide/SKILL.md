@@ -33,7 +33,13 @@ Mixing is limited to one main genre plus one accent element. If the user asks fo
 
 ## Step 3: Write the prompt
 
-Order: subject, then style block (material → texture → colour → composition), then an exclusion line. Typical exclusions: text, seals, faces, a different medium's texture (e.g. `impasto` for a watercolor). For Korean traditional painting add `no calligraphy, no text, no seal stamps` — generators tend to add pseudo-text. State plainly that the wording is untested and the first result should be reviewed by the user.
+Order: subject, then a compact **Visual DNA fingerprint**, then an exclusion line. The fingerprint records `medium/material / palette roles / shape language / composition grammar / surface character / signature motif / anti-defaults`. Assign colours by role (dominant, support, accent) instead of listing many colour names, and make the signature motif a repeatable visual device rather than a generic adjective such as "cinematic" or "beautiful". Anti-defaults name the common generator look that would erase the chosen identity, such as glossy 3D rendering, uniform digital airbrushing, centered poster symmetry, or an unrelated medium's texture.
+
+If the user supplies an image, state its **reference role** before writing the prompt: identity/subject, style/material, or layout/composition. Say what may change and what must remain. Do not infer permission to copy a living artist's style from a reference.
+
+Without a reference, draft three materially different fingerprint candidates, choose one with the user or state the selection criterion, and **change only one fingerprint variable per comparison** when testing alternatives. This keeps comparisons interpretable instead of changing palette, material, composition, and motif at once.
+
+Typical exclusions include text, seals, faces, and a different medium's texture (e.g. `impasto` for a watercolor). For Korean traditional painting add `no calligraphy, no text, no seal stamps` — generators tend to add pseudo-text. State plainly that the wording is untested and the first result should be reviewed by the user.
 
 ## What this skill does not do
 
@@ -44,3 +50,5 @@ No living-artist style imitation. No claim about emotional or health effects of 
 1. User: "수채화 느낌 바다 그림 프롬프트" → one watercolor block (transparent, wet-on-wet, unpainted white paper) plus exclusions against impasto/opaque paint.
 2. User: "민화풍으로 호랑이" → tiger/magpie motif wording, no asserted colour scheme, plus the no-text exclusion.
 3. User: "추상화로 해줘" → asks for sub-direction and 2-3 colours before writing the prompt.
+4. User asks for two distinctive prompts in the same genre → both keep the verified genre traits, but their material treatment, palette roles, composition grammar, surface character, and signature motif are visibly different rather than relying on generic cinematic defaults.
+5. User supplies a reference image → the response names its reference role and separates what must remain from what may change before drafting the prompt.
