@@ -382,6 +382,10 @@ Original methodology added 2026-09-29 for repeatable pre-publisher visual QA of 
 
 Original methodology generalized on 2026-11-12 from a private local Korean writing project. The public package retains only the reusable scene-first writing process, fictional voice cards, non-manipulative boundaries, and human-review gate. It excludes private app code, prompts, user material, source corpus, and project identifiers; no third-party skill text or private source text was copied. The repository MIT license applies.
 
+## local-business-seo
+
+Added 2026-12-02. Map-listing and review steps (Naver Smart Place, Kakao Map, Google Business Profile) are written from the platforms' own help pages and terms cited in the skill, with unverified items tagged. Website and blog work routes at runtime to [Illyism/seo-skills](https://github.com/Illyism/seo-skills) by Ilias Ism (MIT; license file `LICENSE.md` read 2026-12-02), pinned to commit `c4b3df6f14a0f8a427fb5c9566184e2587a5d596` and limited to six named skills. Skills that send Search Console data through the author's hosted MCP or lead to the author's paid products are excluded. No upstream skill text is copied into this repository. All 32 upstream skills were scanned with SkillSpector v2.13.2 in static mode (`--no-llm`); the six HIGH findings were read line by line and judged false positives. That is evidence, not a safety guarantee.
+
 ## Why the originals aren't kept locally
 
 Full upstream checkouts used at runtime are kept outside Git tracking and restored on demand. This does not prove that every tracked paragraph was independently authored. Consult the source audit and applicable upstream terms before copying or redistributing original or adapted material.

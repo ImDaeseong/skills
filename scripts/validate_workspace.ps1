@@ -101,6 +101,7 @@ $requiredTools = @{
     'sales-desk'       = @('Read', 'Bash', 'AskUserQuestion')
     'founder-finance'  = @('Read', 'Bash', 'AskUserQuestion')
     'kr-launch-compliance-check' = @('Read', 'WebSearch', 'AskUserQuestion')
+    'local-business-seo' = @('Read', 'Bash', 'WebSearch', 'WebFetch', 'AskUserQuestion')
     'writing'          = @('Read', 'Write', 'Edit', 'Grep', 'Glob', 'AskUserQuestion')
     'pm-delivery-ops'      = @('Read', 'Write', 'AskUserQuestion')
     'job-posting-tracker'  = @('Read', 'Write', 'AskUserQuestion', 'WebSearch')

@@ -4,7 +4,7 @@
   "owner": {
     "name": "ImDaeseong"
   },
-  "description": "Claude Skills workspace: a genie router plus 36 specialist skills for research, design, coding discipline, memory, and content work.",
+  "description": "Claude Skills workspace: a genie router plus 37 specialist skills for research, design, coding discipline, memory, and content work.",
   "plugins": [
     {
       "name": "genie",
@@ -185,6 +185,12 @@
       "source": "./kr-launch-compliance-check",
       "skills": ["./"],
       "description": "Korean-market pre-launch regulatory checklist per industry, with statute, check date, and verified status per item."
+    },
+    {
+      "name": "local-business-seo",
+      "source": "./local-business-seo",
+      "skills": ["./"],
+      "description": "Gets a walk-in local shop found on Naver Place, Kakao Map, and Google Maps under each platform's official rules; routes website/blog work to a pinned subset of Illyism/seo-skills."
     },
     {
       "name": "pm-delivery-ops",

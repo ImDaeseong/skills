@@ -6,7 +6,7 @@ One section per skill: how to invoke it, what to give it, what you get back, and
 
 ## How invocation works
 
-1. **Install first.** Point your agent host's skills directory at this repo's 37 skill folders (for Claude Code: symlink or copy each folder under `~/.claude/skills/`). Keep `_shared/` beside the installed skill folders: their `../_shared/` references require that layout. A `SKILL.md` file sitting in this repo alone is not "installed" — the host has to be pointed at it before it can trigger.
+1. **Install first.** Point your agent host's skills directory at this repo's 38 skill folders (for Claude Code: symlink or copy each folder under `~/.claude/skills/`). Keep `_shared/` beside the installed skill folders: their `../_shared/` references require that layout. A `SKILL.md` file sitting in this repo alone is not "installed" — the host has to be pointed at it before it can trigger.
 2. **Two ways to invoke:**
    - **Don't know which skill you need?** Call `genie` (or say "지니야") with your request in plain language. `genie` reads `_shared/ROUTING.md` and tells you which specialist skill to invoke — it does not do the work itself.
    - **Know the skill name?** Trigger it directly by using one of its trigger phrases (see each section below) or by naming it explicitly ("biz-council로 이 아이디어 검증해줘").
@@ -279,6 +279,15 @@ One section per skill: how to invoke it, what to give it, what you get back, and
 **Give it:** 독자와 상황, 원하는 종류·분량, 기존 문장이 있으면 그 문장. 정보가 부족하면 최소한만 확인하거나 제한된 가정을 밝힌다.
 **Get back:** 구체적인 일상 장면에서 시작하고 훈계·진단·관계 압박을 피한 한국어 초안. 허구 화자의 말투와 안전 경계를 적용하며, 실제 위로·유머·문학성은 사람 검토 대상으로 남긴다.
 **Dependency:** 없음. 비공개 앱 코드나 사용자 자료를 포함하지 않고 재사용 가능한 창작 절차만 일반화했다. 일반적인 산문 편집은 `writing`, 위기·의학 상담은 해당 안전 절차를 사용한다.
+
+---
+
+## local-business-seo
+
+**Trigger:** "네이버 플레이스 노출", "스마트플레이스 최적화", "구글 비즈니스 프로필", "카카오맵 매장 등록", "마사지샵 검색 노출", "local SEO".
+**Give it:** 업종, 매장 위치(동네·가까운 역), 이미 등록한 지도 플랫폼, 웹사이트나 블로그가 있는지.
+**Get back:** 네이버·카카오·구글 매장 정보의 항목별 상태와 할 일 표(각 항목에 공식 출처 또는 미확인 태그), 4주 할 일 목록, 확인하지 못한 항목과 확인할 곳. 순위 보장이나 대가성 리뷰 안은 내지 않는다.
+**Dependency:** 웹사이트·블로그 작업에서만 `Illyism/seo-skills`(MIT)를 고정 커밋으로 받아 일부 스킬만 읽는다. 서치 콘솔 데이터를 제3자 MCP로 넘기는 스킬과 작성자의 유료 제품으로 이어지는 스킬은 제외한다. 마사지 등 건강 관련 문구의 적법성은 `kr-launch-compliance-check`로 보낸다.
 
 ---
 

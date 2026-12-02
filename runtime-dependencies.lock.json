@@ -11,6 +11,7 @@
     {"url":"https://github.com/EveryInc/charlie-cfo-skill.git","commit":"429f61bc0eb728cbc88db22cb1b1b1be6f21cafb","license":"MIT"},
     {"url":"https://github.com/zubair-trabzada/ai-sales-team-claude.git","commit":"efef8b8a4ce8c93d8d6b4af9d1423db38f0de2ce","license":"MIT"},
     {"url":"https://github.com/AgriciDaniel/claude-shorts.git","commit":"a369fad9d84287edbb8fa3ab515f268e770f683b","license":"MIT; transitive Remotion terms remain separately gated"},
-    {"url":"https://github.com/bradautomates/claude-video.git","commit":"83da59fa78c3eee9e20f515fe75c438bb5166efd","license":"MIT"}
+    {"url":"https://github.com/bradautomates/claude-video.git","commit":"83da59fa78c3eee9e20f515fe75c438bb5166efd","license":"MIT"},
+    {"url":"https://github.com/Illyism/seo-skills.git","commit":"c4b3df6f14a0f8a427fb5c9566184e2587a5d596","license":"MIT"}
   ]
 }

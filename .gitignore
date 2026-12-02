@@ -30,3 +30,6 @@ charlie-cfo-skill/
 
 # Runtime dependency cloned on demand by book-author; not vendored.
 claude-epub-skill/
+
+# Runtime dependency cloned on demand by local-business-seo; not vendored.
+seo-skills/
