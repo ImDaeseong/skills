@@ -62,6 +62,12 @@ foreach ($file in $skillFiles) {
     }
     if ($packagedLaws -and -not (Test-Path -LiteralPath (Join-Path $file.Directory.FullName 'references\CORE-LAWS.md'))) {
         $errors.Add("missing packaged CORE-LAWS file: $($file.FullName)")
+    } elseif ($packagedLaws) {
+        # The packaged copy mirrors _shared/CORE-LAWS.md for standalone installs;
+        # a LAW edit made only in _shared would leave the installed copy stale.
+        $packagedText = (Get-Content -LiteralPath (Join-Path $file.Directory.FullName 'references\CORE-LAWS.md') -Raw) -replace "`r`n", "`n"
+        $sharedText = (Get-Content -LiteralPath (Join-Path $Root '_shared\CORE-LAWS.md') -Raw) -replace "`r`n", "`n"
+        if ($packagedText -cne $sharedText) { $errors.Add("packaged CORE-LAWS out of sync with _shared: $($file.FullName)") }
     }
 }
 

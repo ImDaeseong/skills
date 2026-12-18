@@ -112,6 +112,9 @@ try {
     try {
         Remove-Item -LiteralPath $packagedLaws -Force
         Assert-Validator 'validate_workspace.ps1' $false 'missing packaged CORE-LAWS file'
+        [IO.File]::WriteAllBytes($packagedLaws, $packagedBytes)
+        [IO.File]::AppendAllText($packagedLaws, "`nstale packaged edit`n")
+        Assert-Validator 'validate_workspace.ps1' $false 'packaged CORE-LAWS out of sync'
     } finally {
         [IO.File]::WriteAllBytes($packagedLaws, $packagedBytes)
     }
