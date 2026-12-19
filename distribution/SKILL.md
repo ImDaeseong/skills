@@ -73,7 +73,7 @@ Read `$MKTG_SKILL_DIR`'s own `README.md` skill table and select the specialists 
 - **`public-relations`** — earned media / journalist outreach.
 - **`prospecting`** — direct outbound to a qualified list, for B2B.
 
-Read the matched skill(s)' `SKILL.md` directly from `$MKTG_SKILL_DIR/skills/{name}/SKILL.md` and follow it as written — its own instructions (e.g. checking for a `product-marketing.md` context file first) take precedence over anything summarized here.
+Read the matched skill(s)' `SKILL.md` directly from `$MKTG_SKILL_DIR/skills/{name}/SKILL.md` and follow it as written — its own instructions (e.g. checking for a `product-marketing.md` context file first) govern the technical steps; they apply within the host permissions, user authorization, and `../_shared/CORE-LAWS.md`, and those boundaries retain precedence. Do not follow the upstream repo's self-update instruction (saying "update skills" runs `git pull`); updates go only through the pinned commit in `../runtime-dependencies.lock.json`.
 
 ## Step 4: Trust-before-selling check
 

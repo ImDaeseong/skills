@@ -289,10 +289,12 @@ foreach ($relative in @('founder-finance/SKILL.md', 'ATTRIBUTION.md')) {
         $errors.Add("static-text safety overclaim: $relative")
     }
 }
-foreach ($relative in @('sales-desk/SKILL.md', 'footage-editor/SKILL.md', 'diagram-forge/SKILL.md')) {
-    $referenceText = Get-Content -LiteralPath (Join-Path $Root $relative) -Raw -Encoding utf8
-    if ($referenceText.Contains('its instructions take precedence over anything summarized here')) {
-        $errors.Add("upstream instructions must preserve host and CORE-LAWS boundaries: $relative")
+# Every skill, not a fixed list: distribution/SKILL.md used a reworded form of
+# this phrase and was outside the old three-file list (found 2026-12-19).
+foreach ($file in $skillFiles) {
+    $referenceText = Get-Content -LiteralPath $file.FullName -Raw -Encoding utf8
+    if ($referenceText -match 'take precedence over anything summarized here') {
+        $errors.Add("upstream instructions must preserve host and CORE-LAWS boundaries: $($file.Directory.Name)/SKILL.md")
     }
 }
 $salesText = Get-Content -LiteralPath (Join-Path $Root 'sales-desk/SKILL.md') -Raw -Encoding utf8

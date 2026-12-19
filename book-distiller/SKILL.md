@@ -48,7 +48,7 @@ git -C ~/Desktop/skills/book-to-skill checkout --detach 80ae087784ddbc21dbbfde35
 
 ## Step 2: Delegate to the upstream skill as written
 
-Read `$BTS_DIR/SKILL.md` and follow **its own steps** for the actual conversion — its instructions take precedence over anything summarized here. In particular, do not bypass its own built-in gates:
+Read `$BTS_DIR/SKILL.md` and follow **its own steps** for the actual conversion — its technical steps apply within the host permissions, user authorization, and `../_shared/CORE-LAWS.md`; those boundaries retain precedence. In particular, do not bypass its own built-in gates:
 
 - **Cost pre-flight** — it estimates tokens and shows a pricing disclaimer before generating; surface that to the user and get confirmation rather than running silently.
 - **Copyright gate** — a third-party copyrighted book publishes to a **private** repo only; public visibility needs openly-licensed/original material or explicit user authorization.

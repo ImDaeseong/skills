@@ -54,7 +54,7 @@ Resolve `marketingskills` the same way `distribution` does (see `../distribution
 - The real item + evidence from Step 1
 - The specific niche + honest opinion + analogy from Step 2
 
-`social`'s own instructions (platform-specific format, hook patterns, etc.) take precedence over anything summarized here.
+`social`'s own instructions (platform-specific format, hook patterns, etc.) govern the technical steps; they apply within the host permissions, user authorization, and `../_shared/CORE-LAWS.md`, and those boundaries retain precedence.
 
 **If this is an ongoing account, not a one-off script, persist a brand-voice file** — a short document capturing the user's actual tone, vocabulary, phrases they'd never say, and 2-3 examples of writing that already sounds like them. This is the same persistence principle `design-report`'s `DESIGN.md` applies to visual style: build it once, reference it every time, so voice stays consistent across pieces instead of being re-derived (and drifting toward generic AI phrasing) on each new script. The running "taste file" from Step 4 tracks what *worked*; the voice file is a separate, more stable document for what the account *sounds like* — don't conflate the two or skip the voice file just because a taste file already exists.
 

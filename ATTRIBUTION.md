@@ -398,6 +398,26 @@ Original methodology generalized on 2026-11-12 from a private local Korean writi
 
 Added 2026-12-02. Map-listing and review steps (Naver Smart Place, Kakao Map, Google Business Profile) are written from the platforms' own help pages and terms cited in the skill, with unverified items tagged. Website and blog work routes at runtime to [Illyism/seo-skills](https://github.com/Illyism/seo-skills) by Ilias Ism (MIT; license file `LICENSE.md` read 2026-12-02), pinned to commit `c4b3df6f14a0f8a427fb5c9566184e2587a5d596` and limited to six named skills. Skills that send Search Console data through the author's hosted MCP or lead to the author's paid products are excluded. No upstream skill text is copied into this repository. All 32 upstream skills were scanned with SkillSpector v2.13.2 in static mode (`--no-llm`); the six HIGH findings were read line by line and judged false positives. That is evidence, not a safety guarantee.
 
+## Retroactive SkillSpector scan of runtime dependencies (2026-12-19)
+
+CORE-LAWS LAW 1 item 6 applied after the fact to all 11 pinned upstreams in `runtime-dependencies.lock.json`. Each was fetched fresh at its pinned commit into a scratch folder and scanned whole with SkillSpector v2.14.0 `--no-llm`. Every CRITICAL and HIGH finding was read at its source line; where one pattern produced hundreds of hits (`last30days` credential-access), hits were grouped by file and matched string and every group was read. No malicious code was found. Tool verdicts below are the scanner's own; judgments are ours.
+
+| Upstream (pinned commit) | CRITICAL / HIGH | Judgment |
+|---|---|---|
+| `mvanhorn/last30days-skill` (`084662b`) | 2 / 578 | False positives except one real, opt-in capability: it can read browser cookie stores to reach X/Reddit. Reads are off unless `FROM_BROWSER` is set (or the separate `agentcookie` CLI is installed); neither is set on the maintainer's machine as of this scan. The 2 CRITICAL are a dev-only evaluation script calling Google's official Gemini endpoint and a user-configured, https-only Slack delivery option. Most credential hits are its own `.env`/Keychain key storage and tests; `~/.ssh`/`~/.netrc` appear in a read-denylist. |
+| `smerchek/claude-epub-skill` (`7c07230`) | 0 / 2 | False positives: contributor docs and a packaging list that excludes `.env`. |
+| `virgiliojr94/book-to-skill` (`80ae087`) | 0 / 30 | False positives: security tests (XXE samples, bidi-control stripping, injection detection). All 7 HTML comments in `SKILL.md` were read: install-path notes and template placeholders. |
+| `tt-a1i/archify` (`9e35d2b`) | 0 / 12 | False positives: security notices, issue templates and tests. |
+| `coreyhaines31/marketingskills` (`5b2c000`) | 6 / 40 | False positives (the CRITICALs are a supplement ad's arsenic test copy; credential hits are API auth docs) except one real instruction: its `AGENTS.md` tells the agent to `git pull` when the user says "update skills", which would leave the pinned commit. `distribution` now says not to follow it. |
+| `browser-use/video-use` (`9575612`) | 1 / 11 | False positives: ElevenLabs key read from `.env` and sent only to `api.elevenlabs.io`. |
+| `EveryInc/charlie-cfo-skill` (`429f61b`) | 0 / 0 | Verdict SAFE. |
+| `zubair-trabzada/ai-sales-team-claude` (`efef8b8`) | 0 / 5 | False positives for our path: README offers `curl … | bash`, but `sales-desk` runs the pinned clone's own `install.sh`, which installs from its local folder; uninstall deletes only its named folders. |
+| `AgriciDaniel/claude-shorts` (`a369fad`) | 1 / 13 | Real but low exposure: the Remotion project's `package-lock.json` pins npm versions with published advisories (`cross-spawn`, `ws`, `postcss`, `nanoid`, `zod` and others). Used only for local rendering; `shorts-clipper` now says to run `npm audit` after installing and report HIGH advisories before rendering. |
+| `bradautomates/claude-video` (`83da59f`) | 1 / 9 | False positives: Whisper keys from `~/.config/watch/.env` sent only to the official Groq or OpenAI endpoint. |
+| `Illyism/seo-skills` (`c4b3df6`) | 0 / 6 | False positives, consistent with the 2026-12-02 v2.13.2 scan. |
+
+Found and fixed in the same pass: five wrapper skills (`book-distiller`, `curator`, `distribution`, `shorts-clipper`, `video-watcher`) still said the upstream's instructions "take precedence over anything summarized here", a phrase the validator already banned in three other wrappers. They now keep host permissions, user authorization and CORE-LAWS in precedence, and `validate_workspace.ps1` checks every skill instead of a fixed list. The local `last30days` runtime clone was also behind its pin (`249c7a4`) and was moved to `084662b`.
+
 ## Why the originals aren't kept locally
 
 Full upstream checkouts used at runtime are kept outside Git tracking and restored on demand. This does not prove that every tracked paragraph was independently authored. Consult the source audit and applicable upstream terms before copying or redistributing original or adapted material.

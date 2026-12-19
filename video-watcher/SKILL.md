@@ -52,7 +52,7 @@ git -C ~/Desktop/skills/claude-video checkout --detach 83da59fa78c3eee9e20f515fe
 
 ## Step 2: Delegate to the upstream `watch` skill as written
 
-Read `$WATCH_DIR/SKILL.md` (i.e. `~/Desktop/skills/claude-video/skills/watch/SKILL.md`) and follow **its own steps** — its instructions take precedence over anything summarized here. In particular, do not skip its own built-in gates:
+Read `$WATCH_DIR/SKILL.md` (i.e. `~/Desktop/skills/claude-video/skills/watch/SKILL.md`) and follow **its own steps** — its technical steps apply within the host permissions, user authorization, and `../_shared/CORE-LAWS.md`; those boundaries retain precedence. In particular, do not skip its own built-in gates:
 
 - **First-run setup preflight** (`scripts/setup.py`) — installs `ffmpeg`/`yt-dlp` if missing, scaffolds `~/.config/watch/.env`, and asks the user's preferred detail level (`transcript`/`efficient`/`balanced`/`token-burner`). Let it run; don't force a detail level without asking.
 - **Whisper API key is optional, not required** — if the user declines, proceed with `--no-whisper`; native captions or frames-only still work.

@@ -55,7 +55,10 @@ Before running setup or the pipeline, ask the user (AskUserQuestion) to confirm 
 
 ```bash
 bash "$SHORTS_DIR/setup.sh"
+npm --prefix "$SHORTS_DIR/remotion" audit --omit=dev
 ```
+
+The pinned `remotion/package-lock.json` includes npm versions with published advisories (SkillSpector scan 2026-12-19, see `ATTRIBUTION.md`). Report any HIGH or CRITICAL `npm audit` result to the user before rendering, and do not run `npm audit fix` unless they ask, since it changes the pinned dependency set.
 
 **Before delegating, export the variable the upstream pipeline actually expects:**
 
@@ -65,7 +68,7 @@ export SHORTS_ROOT="$SHORTS_DIR"
 
 Upstream's own Pre-Flight block only auto-detects `~/.claude/skills/shorts`, `~/.claude/skills/claude-shorts`, `~/claude-shorts`, or the current directory — none of which match the `~/Desktop/skills/claude-shorts` clone path used here. Every one of its 10 steps invokes scripts as `"$SHORTS_ROOT/scripts/..."`, so without this export the pipeline fails at Step 1 with an empty path.
 
-Then read `$SHORTS_DIR/SKILL.md` and follow **its own 10-step pipeline** exactly — its instructions take precedence over anything summarized here. In particular, do not skip its own built-in gates:
+Then read `$SHORTS_DIR/SKILL.md` and follow **its own 10-step pipeline** exactly — its technical steps apply within the host permissions, user authorization, and `../_shared/CORE-LAWS.md`; those boundaries retain precedence. In particular, do not skip its own built-in gates:
 
 - **Step 1 (preflight)** — run its safety checks and GPU detection before touching the input file; stop on preflight errors.
 - **Step 5 (present)** — always present scored candidate segments for the user's approval; never auto-render without it.
