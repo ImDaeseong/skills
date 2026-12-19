@@ -44,7 +44,26 @@ try {
     $mutableInstaller = Invoke-Validator $tempRoot
     if ($mutableInstaller.ExitCode -eq 0 -or $mutableInstaller.Output -notmatch 'LOCK-MUTABLE-INSTALLER') { throw "mutable-installer fixture did not fail for the intended reason: $($mutableInstaller.Output)" }
 
-    Write-Output 'PASS: behavior/dependency validator accepts a valid fixture and rejects bad, unenforced, or bypassed pins for the intended reasons.'
+    # A runtime clone on disk that is not at its locked commit must fail; one that is must pass.
+    Remove-Item -LiteralPath $tempRoot -Recurse -Force
+    Write-Fixture $tempRoot
+    $clone = Join-Path $tempRoot 'tool'
+    $savedPreference = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+    try {
+        & git init -q $clone 2>$null
+        & git -C $clone remote add origin https://github.com/example/tool.git 2>$null
+        & git -C $clone -c user.name=t -c user.email=t@example.invalid commit -q --allow-empty -m fixture 2>$null
+        $cloneHead = ([string](& git -C $clone rev-parse HEAD 2>$null)).Trim()
+    } finally { $ErrorActionPreference = $savedPreference }
+    if ($cloneHead -notmatch '^[0-9a-f]{40}$') { throw "could not build the clone fixture: '$cloneHead'" }
+    $drift = Invoke-Validator $tempRoot
+    if ($drift.ExitCode -eq 0 -or $drift.Output -notmatch 'LOCK-LOCAL-CLONE-DRIFT') { throw "drifted-clone fixture did not fail for the intended reason: $($drift.Output)" }
+    Set-Content -LiteralPath (Join-Path $tempRoot 'example\SKILL.md') -Value "git clone https://github.com/example/tool.git ./tool`ngit -C ./tool checkout --detach $cloneHead" -Encoding UTF8
+    [ordered]@{version=1;verifiedAt='2026-12-19';dependencies=@([ordered]@{url='https://github.com/example/tool.git';commit=$cloneHead;license='MIT'})} | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath (Join-Path $tempRoot 'runtime-dependencies.lock.json') -Encoding UTF8
+    $pinned = Invoke-Validator $tempRoot
+    if ($pinned.ExitCode -ne 0) { throw "clone at its locked commit failed: $($pinned.Output)" }
+
+    Write-Output 'PASS: behavior/dependency validator accepts a valid fixture and rejects bad, unenforced, or bypassed pins and drifted local clones for the intended reasons.'
 } finally {
     Remove-Item -LiteralPath $tempRoot -Recurse -Force -ErrorAction SilentlyContinue
 }

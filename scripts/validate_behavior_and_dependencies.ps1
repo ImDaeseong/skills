@@ -64,6 +64,25 @@ if ($lock) {
     }
 }
 
+# A runtime clone already on disk must sit at its locked commit: wrappers resolve
+# an existing clone as-is (found 2026-12-19: last30days was months behind its pin).
+# Clones are git-ignored, so this only runs where they exist, never in CI.
+if ($lock -and (Get-Command git -ErrorAction SilentlyContinue)) {
+    $savedPreference = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+    try {
+        $commitByUrl = @{}
+        foreach ($dependency in @($lock.dependencies)) { $commitByUrl[(([string]$dependency.url).TrimEnd('/') -replace '\.git$', '')] = [string]$dependency.commit }
+        foreach ($dir in Get-ChildItem -LiteralPath $Root -Directory -Force) {
+            if (-not (Test-Path -LiteralPath (Join-Path $dir.FullName '.git'))) { continue }
+            $origin = [string](& git -C $dir.FullName remote get-url origin 2>$null)
+            $key = $origin.Trim().TrimEnd('/') -replace '\.git$', ''
+            if (-not $key -or -not $commitByUrl.ContainsKey($key)) { continue }
+            $head = ([string](& git -C $dir.FullName rev-parse HEAD 2>$null)).Trim()
+            if ($head -ne $commitByUrl[$key]) { $errors.Add("[LOCK-LOCAL-CLONE-DRIFT] $($dir.Name) is at '$head' but the lock pins $($commitByUrl[$key])") }
+        }
+    } finally { $ErrorActionPreference = $savedPreference }
+}
+
 $distributionPath = Join-Path $Root 'distribution\SKILL.md'
 if ((Test-Path -LiteralPath $distributionPath) -and (Get-Content -LiteralPath $distributionPath -Raw -Encoding UTF8) -match 'raw\.githubusercontent\.com.+(?:/main/|main branch)') {
     $errors.Add('[LOCK-MUTABLE-FALLBACK] distribution uses a mutable main-branch runtime source')
