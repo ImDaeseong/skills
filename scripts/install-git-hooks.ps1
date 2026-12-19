@@ -54,6 +54,16 @@ if [ `$? -ne 0 ]; then
     exit 1
 fi
 
+# Supply-chain guard: block commits while a runtime clone on disk sits off its
+# locked commit, or a wrapper stops enforcing the lock
+# (see scripts/validate_behavior_and_dependencies.ps1).
+powershell.exe -NoProfile -File scripts/validate_behavior_and_dependencies.ps1
+if [ `$? -ne 0 ]; then
+    echo ""
+    echo "pre-commit: dependency lock validation failed (see above). Move the clone back to its pin, or update the lock and wrapper together."
+    exit 1
+fi
+
 # Security guard: block commits with an unacknowledged OWASP/CWE-mapped
 # security or network hotspot (see scripts/check_security_hotspots.ps1).
 powershell.exe -NoProfile -File scripts/check_security_hotspots.ps1
