@@ -239,9 +239,12 @@ foreach ($token in @('Financial-action safety guard', 'self-reported', 'backtest
 }
 
 $readmeText = Get-Content -LiteralPath (Join-Path $Root 'README.md') -Raw -Encoding utf8
-foreach ($token in @('USAGE.md', 'ATTRIBUTION.md', 'NOTICE.md', 'LICENSE', 'runtime-dependencies.lock.json', 'evaluations/behavior-contracts.json', 'scripts/install-git-hooks.ps1', 'scripts/validate_workspace.ps1', 'scripts/validate_links.ps1', 'scripts/test_validators_ignore_scan.ps1', 'scripts/test_validate_behavior_and_dependencies.ps1', 'GitHub Actions')) {
+foreach ($token in @('USAGE.md', 'ATTRIBUTION.md', 'NOTICE.md', 'LICENSE', 'runtime-dependencies.lock.json', 'evaluations/behavior-contracts.json', 'scripts/install-git-hooks.ps1', 'scripts/validate_workspace.ps1', 'scripts/validate_links.ps1', 'scripts/test_validators_ignore_scan.ps1', 'scripts/test_validate_behavior_and_dependencies.ps1', 'python -B -m unittest discover -s structure-to-manuscript/scripts', 'GitHub Actions')) {
     if (-not $readmeText.Contains($token)) { $errors.Add("README usage or safety documentation is stale: $token") }
 }
+
+$pytestConfig = Get-Content -LiteralPath (Join-Path $Root 'pytest.ini') -Raw
+if (-not $pytestConfig.Contains('-p no:cacheprovider')) { $errors.Add('pytest configuration must disable cacheprovider') }
 
 # Validate the actual total rather than requiring a fixed English sentence.
 $totalLabel = ([string][char]0xCD1D) + ' ' + $skillFiles.Count + ([string][char]0xAC1C)
@@ -256,7 +259,7 @@ if (-not (Test-Path -LiteralPath $workflowPath)) {
     $errors.Add('missing GitHub validation workflow')
 } else {
     $workflowText = Get-Content -LiteralPath $workflowPath -Raw
-    foreach ($token in @('actions/checkout@v5', 'shell: powershell', 'Korea Standard Time', '-AsOfDate $asOfDate', './scripts/validate_links.ps1')) {
+    foreach ($token in @('actions/checkout@v7', 'actions/setup-python@v7', "python-version: '3.14'", 'shell: powershell', 'Korea Standard Time', '-AsOfDate $asOfDate', './scripts/validate_links.ps1', 'python -B -m unittest discover -s structure-to-manuscript/scripts')) {
         if (-not $workflowText.Contains($token)) { $errors.Add("GitHub validation workflow is stale: $token") }
     }
 }

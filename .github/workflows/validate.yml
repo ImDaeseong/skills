@@ -11,7 +11,10 @@ jobs:
   validate:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
       - name: Check for real-looking secrets
         shell: powershell
         run: ./scripts/check_no_example_secrets.ps1
@@ -32,6 +35,9 @@ jobs:
       - name: Regression test - behavior contracts and dependency pins
         shell: powershell
         run: ./scripts/test_validate_behavior_and_dependencies.ps1
+      - name: Test tracked Python contracts
+        shell: powershell
+        run: python -B -m unittest discover -s structure-to-manuscript/scripts -p "test_*.py"
       - name: Check for OWASP/CWE-mapped security and network hotspots
         shell: powershell
         run: ./scripts/check_security_hotspots.ps1

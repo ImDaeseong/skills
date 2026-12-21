@@ -76,7 +76,12 @@ try {
         @('NOTICE.md', 'Third-party material, including adapted material, retains its original license terms', 'All material is relicensed', 'preserve upstream terms'),
         @('ATTRIBUTION.md', '_shared/SOURCE-AUDIT.md', '_shared/missing-audit.md', 'link the source audit'),
         @('README.md', 'USAGE.md', 'removed-usage.md', 'README usage or safety documentation is stale'),
+        @('README.md', 'python -B -m unittest discover -s structure-to-manuscript/scripts', 'python contract test omitted', 'README usage or safety documentation is stale: python -B -m unittest discover'),
         @('README.md', [string]$skillCount, '999', 'README skill total is stale'),
+        @('pytest.ini', '-p no:cacheprovider', '', 'pytest configuration must disable cacheprovider'),
+        @('.github/workflows/validate.yml', 'actions/checkout@v7', 'actions/checkout@v5', 'GitHub validation workflow is stale: actions/checkout@v7'),
+        @('.github/workflows/validate.yml', 'actions/setup-python@v7', 'actions/setup-python@v0', 'GitHub validation workflow is stale: actions/setup-python@v7'),
+        @('.github/workflows/validate.yml', 'python -B -m unittest discover -s structure-to-manuscript/scripts', 'python contract test omitted', 'GitHub validation workflow is stale: python -B -m unittest discover'),
         # 2026-11-15 audit: prose skill counts outside README/USAGE went stale unnoticed.
         @('.claude-plugin/marketplace.json', "genie router plus $($skillCount - 1) specialist skills", 'genie router plus 999 specialist skills', 'skill count claim is stale: marketplace.json description'),
         @('.claude-plugin/marketplace.json', 'genie router plus', 'genie router and', 'skill count claim sentence missing: marketplace.json description'),
